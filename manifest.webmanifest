@@ -1,0 +1,9 @@
+{
+  "name": "Yogita Poetry",
+  "short_name": "Yogita",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f5f1",
+  "theme_color": "#f6eee7",
+  "description": "A private poetry studio for Yogita."
+}
