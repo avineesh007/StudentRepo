@@ -44,6 +44,8 @@
     <input id="fontSize" type="range" min="16" max="34" value="24">
     <label for="alignment">Poem alignment</label>
     <select id="alignment"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select>
+    <label for="poemDate">Add a date near the signature</label>
+    <input id="poemDate" class="date-input" type="date">
     <label class="toggle-row"><input id="showSignature" type="checkbox" checked> Show signature</label>
   </section>
 
@@ -55,7 +57,10 @@
         <h2 id="previewHeading" class="preview-heading">Your poem heading</h2>
         <div class="heading-divider">❦</div>
         <div id="previewPoem" class="preview-poem">Your words deserve a beautiful place.</div>
-        <div id="signature" class="signature"><img class="signature-mark" src="assets/inkpot-peacock-quill.svg" alt=""> <span>Yogita Goswami</span></div>
+        <div id="signatureBlock" class="signature-block">
+          <div id="signatureDate" class="signature-date"></div>
+          <div id="signature" class="signature"><img class="signature-mark" src="assets/inkpot-peacock-quill.svg" alt=""> <span id="signatureName">Yogita Goswami</span></div>
+        </div>
         <div class="bottom-ornament">✧</div>
       </div>
     </div>

@@ -11,3 +11,19 @@ select{width:100%;padding:12px;border:1px solid #eadfd7;border-radius:10px;backg
 .heading-ornament{font:22px 'Playfair Display',serif;letter-spacing:3px;opacity:.8;margin:5px 0 12px}.preview-heading{font:600 clamp(23px,6vw,32px)/1.25 'Playfair Display','Noto Sans Devanagari',serif;margin:0 auto;max-width:100%;overflow-wrap:anywhere;text-align:center}.heading-divider{font-size:22px;margin:10px 0 15px;opacity:.8}.preview-poem{white-space:pre-wrap;overflow-wrap:anywhere;font:500 24px/1.55 'Noto Sans Devanagari','Playfair Display',serif;color:inherit;text-align:center;width:100%;text-shadow:0 1px 1px #fff2}.signature{font:38px 'Allura',cursive;margin-top:28px;color:inherit;opacity:.95;display:flex;align-items:center;justify-content:center;gap:9px}.signature-mark{width:47px;height:47px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #49351b22)}.bottom-ornament{position:absolute;bottom:3%;font-size:16px;opacity:.6}
 .primary{width:100%;border:0;border-radius:13px;background:#795846;color:#fff;padding:15px;font:600 14px 'DM Sans';box-shadow:0 6px 14px #79584630}.primary:active{transform:scale(.99)}.privacy-note{text-align:center;font-size:11px;color:#9a8980;margin:11px 0 0}.saved-panel{margin-top:23px}.saved-list{display:grid;gap:8px}.saved-item{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-radius:10px;background:#faf5f0;font-size:12px}.saved-item button{border:0;background:none;color:#a16e59;font-weight:600}.empty{font-size:12px;color:#a18d82;margin:0}footer{text-align:center;color:#a18d82;font-size:11px;padding:23px}footer span{color:#b47b70}
 @media(min-width:600px){.app{padding-top:35px}.artwork{width:360px}}
+
+/* Date selection and multi-column poem layout */
+.date-input{width:100%;padding:12px;border:1px solid #eadfd7;border-radius:10px;background:#fffdfa;color:#51423c;font:14px 'DM Sans'}
+.signature-block{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:24px;max-width:100%}
+.signature-date{font:500 14px 'DM Sans',sans-serif;letter-spacing:.4px;opacity:.85;text-align:center}
+.signature{margin-top:0}
+.preview-poem.multi-column{column-gap:20px;column-rule:1px solid #ffffff70;text-align:left!important;column-fill:balance}
+.preview-poem.multi-column.columns-2{column-count:2}
+.preview-poem.multi-column.columns-3{column-count:3}
+@media(max-width:390px){.preview-poem.multi-column{column-gap:10px}.preview-poem.multi-column.columns-3{column-count:2}}
+
+.signature-block{width:100%}
+.signature-date{font-size:13px;letter-spacing:.3px}
+.preview-poem.multi-column{font-size:clamp(11px,2.7vw,18px)!important;line-height:1.45;column-fill:balance}
+.preview-poem.multi-column.columns-3{column-count:3}
+.preview-poem.multi-column.columns-2{column-count:2}
