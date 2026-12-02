@@ -13,58 +13,62 @@
   <title>Yogita Poetry</title>
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div><p class="eyebrow">YOUR PRIVATE POETRY STUDIO</p><h1>Yogita Poetry</h1></div>
-      <span class="lock" aria-label="Private">🔒</span>
-    </header>
+<main class="app">
+  <header class="topbar"><div><p class="eyebrow">YOUR PRIVATE POETRY STUDIO</p><h1>Yogita Poetry</h1></div><span class="lock" aria-label="Private">🔒</span></header>
 
-    <section class="editor panel">
-      <label for="poem">Your poem</label>
-      <textarea id="poem" placeholder="Write or paste your poem here…" spellcheck="false"></textarea>
-      <div class="editor-foot"><span id="charCount">0 characters</span><button class="text-button" id="clearBtn" type="button">Clear</button></div>
-    </section>
+  <section class="editor panel">
+    <label for="poem">Your poem</label>
+    <textarea id="poem" placeholder="First line: your poem heading&#10;&#10;Then leave one blank line and write your poem…" spellcheck="false"></textarea>
+    <p class="hint">Use the first line as the heading. Add a blank line, then write the poem.</p>
+    <div class="editor-foot"><span id="charCount">0 characters</span><button class="text-button" id="clearBtn" type="button">Clear</button></div>
+  </section>
 
-    <section class="panel">
-      <div class="section-heading"><h2>Choose a mood</h2><span>Background</span></div>
-      <div class="themes" role="group" aria-label="Background themes">
-        <button class="theme selected" data-theme="paper" type="button"><span class="swatch paper"></span>Classic</button>
-        <button class="theme" data-theme="blush" type="button"><span class="swatch blush"></span>Blush</button>
-        <button class="theme" data-theme="night" type="button"><span class="swatch night"></span>Midnight</button>
-        <button class="theme" data-theme="garden" type="button"><span class="swatch garden"></span>Garden</button>
-        <button class="theme" data-theme="sand" type="button"><span class="swatch sand"></span>Sand</button>
+  <section class="panel">
+    <div class="section-heading"><h2>Background style</h2><span>Automatic or choose</span></div>
+    <label for="backgroundChoice">Choose background</label>
+    <select id="backgroundChoice">
+      <option value="auto">✨ Auto-match to poem</option>
+      <option value="floral">🌸 Floral</option>
+      <option value="nature">🌿 Nature</option>
+      <option value="night">🌙 Moonlit night</option>
+      <option value="rain">🌧️ Rainy day</option>
+      <option value="sunrise">🌅 Sunrise</option>
+      <option value="parchment">📜 Classic parchment</option>
+    </select>
+    <p id="backgroundReason" class="hint">The app will choose a background that matches your words.</p>
+  </section>
+
+  <section class="panel controls">
+    <div class="section-heading"><h2>Typography</h2><span>Personalise</span></div>
+    <label for="fontSize">Poem size <output id="fontOutput">24</output></label>
+    <input id="fontSize" type="range" min="16" max="34" value="24">
+    <label for="alignment">Poem alignment</label>
+    <select id="alignment"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select>
+    <label class="toggle-row"><input id="showSignature" type="checkbox" checked> Show signature</label>
+  </section>
+
+  <section class="preview-section">
+    <div class="section-heading"><h2>Live preview</h2><span>Image adjusts to poem length</span></div>
+    <div id="artwork" class="artwork bg-parchment">
+      <div class="art-inner">
+        <div class="heading-ornament">✦　❧　✦</div>
+        <h2 id="previewHeading" class="preview-heading">Your poem heading</h2>
+        <div class="heading-divider">❦</div>
+        <div id="previewPoem" class="preview-poem">Your words deserve a beautiful place.</div>
+        <div id="signature" class="signature"><span class="pencil">✎</span> Yogita Goswami</div>
+        <div class="bottom-ornament">✧</div>
       </div>
-    </section>
+    </div>
+    <button id="saveBtn" class="primary" type="button">Save poem as image</button>
+    <p class="privacy-note">Your poems stay on this device. Nothing is uploaded.</p>
+  </section>
 
-    <section class="panel controls">
-      <div class="section-heading"><h2>Typography</h2><span>Personalise</span></div>
-      <label for="fontSize">Poem size <output id="fontOutput">24</output></label>
-      <input id="fontSize" type="range" min="16" max="34" value="24">
-      <label for="alignment">Alignment</label>
-      <select id="alignment"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select>
-      <label class="toggle-row"><input id="showSignature" type="checkbox" checked> Show handwritten signature</label>
-    </section>
-
-    <section class="preview-section">
-      <div class="section-heading"><h2>Live preview</h2><span>4:5 portrait</span></div>
-      <div id="artwork" class="artwork paper">
-        <div class="art-inner">
-          <div class="ornament">✦</div>
-          <div id="previewPoem" class="preview-poem">Your words deserve a beautiful place.</div>
-          <div id="signature" class="signature">Yogita</div>
-          <div class="bottom-ornament">✧</div>
-        </div>
-      </div>
-      <button id="saveBtn" class="primary" type="button">Save poem as image</button>
-      <p class="privacy-note">Your poems stay on this device. Nothing is uploaded.</p>
-    </section>
-
-    <section class="panel saved-panel">
-      <div class="section-heading"><h2>My poems</h2><span>Saved on this device</span></div>
-      <div id="savedList" class="saved-list"><p class="empty">Your saved poems will appear here.</p></div>
-    </section>
-    <footer>Made for your words <span>♥</span></footer>
-  </main>
-  <script src="app.js"></script>
+  <section class="panel saved-panel">
+    <div class="section-heading"><h2>My poems</h2><span>Saved on this device</span></div>
+    <div id="savedList" class="saved-list"><p class="empty">Your saved poems will appear here.</p></div>
+  </section>
+  <footer>Made for your words <span>♥</span></footer>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
