@@ -1,36 +1,26 @@
-# Yogita Poetry – updated personal iPhone app
+# Yogita Poetry
 
-## Updates in this version
-- Permanent handwritten signature: **✎ Yogita Goswami**.
-- The first non-empty line in the poem box is treated as the decorated heading. The remaining lines are the poem; a blank line after the heading is recommended.
-- Automatic background matching based on common Hindi and English words, plus manual background choices.
-- Six locally stored illustrated backgrounds: floral, nature, moonlit night, rainy day, sunrise, and parchment.
-- PNG export is generated directly on a canvas. It wraps long lines, reduces the font size for long poems, and increases the image height when needed so poem lines are not clipped.
-- On iPhone, the Save button uses the native share sheet when supported. Choose **Save Image** to save it to Photos.
-- Poems remain in browser local storage on the device.
+A simple, private, mobile-first poetry studio designed to be added to an iPhone Home Screen.
 
-## Publish updated version
-1. Extract the ZIP.
-2. Open your existing GitHub repository (`StudentRepo`).
-3. Choose **Add file → Upload files**.
-4. Upload and overwrite the updated root files and the complete `backgrounds` folder.
-5. Commit the changes to `main`.
-6. Wait for GitHub Pages deployment to finish, then refresh the app on iPhone.
+## Features
+- Write or paste Hindi, English, or Urdu poems.
+- Five background themes.
+- Font size and alignment controls.
+- Permanent handwritten-style signature: **Yogita**.
+- Poems are stored in the browser's local storage on this device.
+- Offline app shell using a service worker.
 
-Keep `index.html` at the repository root. Do not upload the whole `yogita-poetry` parent folder as a nested directory.
+## Run locally
+Serve this folder over HTTPS (or localhost). A static host such as GitHub Pages, Netlify, or Cloudflare Pages works.
 
-## Heading format
-Example:
-```
-खामोशी की आवाज़
+## Install on iPhone
+1. Publish the contents of this folder to a private HTTPS website.
+2. Open the website in Safari on your iPhone.
+3. Tap Share → Add to Home Screen → Add.
+4. Launch Yogita Poetry from the Home Screen.
 
-कभी कभी खामोशी भी बहुत कुछ कह जाती है...
-कुछ बातें लफ़्ज़ों की मोहताज नहीं होतीं।
-```
+## Privacy
+Poem text is stored in local browser storage. There is no account, database, analytics, or upload endpoint. If Safari website data is cleared, locally saved poems may be erased. Keep a separate backup of poems you do not want to lose.
 
-The first line becomes the decorative heading. The lines after the blank line become the poem body.
-
-## Notes
-- Automatic background matching is a lightweight keyword-based local feature, not an AI service. Users can override it with the background selector.
-- Export image height grows for longer poems instead of cutting text off. Extremely long poems can create very tall images; the app prioritises retaining all lines.
-- No account, backend, analytics, or poem upload endpoint is included.
+## Image export note
+The current export flow opens a print-ready 4:5 page. In the print sheet, use the iPhone share/save options where available. A future iteration can replace this with a dedicated PNG renderer for one-tap saving.

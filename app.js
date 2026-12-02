@@ -146,8 +146,16 @@ async function buildPng(){
   const x=alignment.value==='left'?padX:alignment.value==='right'?W-padX:W/2;
   for(const line of bodyLines){if(line===''){y+=lineHeight*.65;continue;}ctx.fillText(line,x,y);y+=lineHeight;}
   if(showSignature.checked){
-    y+=70;ctx.textAlign='center';ctx.font='92px "Allura",cursive';
-    ctx.fillText('✎ Yogita Goswami',W/2,y);
+    y+=85;
+    ctx.textAlign='left';ctx.font='100px "Allura",cursive';
+    const signatureText='Yogita Goswami';
+    const textWidth=ctx.measureText(signatureText).width;
+    const mark=await loadSvg('assets/inkpot-peacock-quill.svg');
+    const markW=92, markH=92, gap=18;
+    const totalW=markW+gap+textWidth;
+    const startX=(W-totalW)/2;
+    ctx.drawImage(mark,startX,y-78,markW,markH);
+    ctx.fillText(signatureText,startX+markW+gap,y);
   }
   ctx.font='30px serif';ctx.textAlign='center';ctx.fillText('✧',W/2,H-85);
   return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
