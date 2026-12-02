@@ -206,22 +206,38 @@ async function buildPng(){
       cy+=lineHeight();
     }
   });
-  if(showSignature.checked){
-    const sigY=y+bodyHeight+95;
-    const mark=await loadSvg('assets/inkpot-peacock-quill.svg');
-    const markW=88, markH=88;
+ if(showSignature.checked){
+    const sigY = y + bodyHeight + 95;
+    const mark = await loadSvg('assets/inkpot-peacock-quill.svg');
+    const markW = 88, markH = 88;
+
+    ctx.textAlign = 'center';
+    ctx.font = isHindi(poemInput.value)
+        ? '600 48px "Noto Sans Devanagari",serif'
+        : '92px "Allura",cursive';
+
+    const sigWidth = ctx.measureText(signatureText).width;
+    const gapSig = 16;
+    const totalW = markW + gapSig + sigWidth;
+    const startX = (W - totalW) / 2;
+
+    // Signature
+    ctx.drawImage(mark, startX, sigY - 82, markW, markH);
+    ctx.textAlign = 'left';
+    ctx.fillText(signatureText, startX + markW + gapSig, sigY);
+
+    // Date below signature
     if(dateText){
-      ctx.textAlign='center';ctx.font='26px "DM Sans",sans-serif';
-      ctx.fillText(dateText,W/2,sigY-42);
+        ctx.textAlign = 'center';
+        ctx.font = '26px "DM Sans",sans-serif';
+        ctx.fillText(dateText, W/2, sigY + 65);
     }
-    ctx.textAlign='center';ctx.font=isHindi(poemInput.value)?'600 48px "Noto Sans Devanagari",serif':'92px "Allura",cursive';
-    const sigWidth=ctx.measureText(signatureText).width;
-    const gapSig=16,total=markW+gapSig+sigWidth,startX=(W-total)/2;
-    ctx.drawImage(mark,startX,sigY-82,markW,markH);
-    ctx.textAlign='left';ctx.fillText(signatureText,startX+markW+gapSig,sigY);
-  }else if(dateText){
-    ctx.textAlign='center';ctx.font='26px "DM Sans",sans-serif';ctx.fillText(dateText,W/2,H-100);
-  }
+
+} else if(dateText){
+    ctx.textAlign = 'center';
+    ctx.font = '26px "DM Sans",sans-serif';
+    ctx.fillText(dateText, W/2, H-100);
+}
   ctx.textAlign='center';ctx.font='30px serif';ctx.fillText('✧',W/2,H-65);
   return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
 }
