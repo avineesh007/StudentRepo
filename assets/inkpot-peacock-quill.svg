@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="feather" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#176b62"/><stop offset=".52" stop-color="#268f83"/><stop offset="1" stop-color="#b7a05b"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f0d99a"/><stop offset="1" stop-color="#a87937"/></linearGradient>
+  </defs>
+  <!-- Peacock feather quill -->
+  <path d="M78 119 C93 92 101 49 145 14 C154 54 134 99 91 132 Z" fill="url(#feather)" stroke="#15574f" stroke-width="2"/>
+  <path d="M83 126 C108 89 127 53 145 14" fill="none" stroke="#e6d39a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M117 72 C105 54 112 34 132 27 C147 40 143 60 117 72Z" fill="#d6b45d" stroke="#f3df9c" stroke-width="2"/>
+  <ellipse cx="128" cy="47" rx="8" ry="14" transform="rotate(35 128 47)" fill="#1b4d77"/>
+  <ellipse cx="129" cy="47" rx="4" ry="8" transform="rotate(35 129 47)" fill="#45a99a"/>
+  <path d="M94 111 L54 157" stroke="#8d6338" stroke-width="5" stroke-linecap="round"/>
+  <!-- Inkpot -->
+  <path d="M25 111 Q25 104 33 104 H70 Q78 104 78 111 L73 151 Q72 160 63 160 H40 Q31 160 30 151Z" fill="#27354a" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M22 104 Q22 96 31 96 H72 Q81 96 81 104 V111 H22Z" fill="#b58b4b" stroke="#e9d49b" stroke-width="3"/>
+  <path d="M35 119 Q51 113 68 119" fill="none" stroke="#71839a" stroke-width="3" opacity=".8"/>
+  <path d="M44 134 Q52 128 60 134" fill="none" stroke="#d8bd7d" stroke-width="2"/>
+  <path d="M49 96 Q48 86 54 78" fill="none" stroke="#8d6338" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="54" cy="76" r="4" fill="#b58b4b"/>
+  <!-- Sparkles -->
+  <path d="M20 45 L23 55 L33 58 L23 61 L20 71 L17 61 L7 58 L17 55Z" fill="#c6a35d"/>
+  <path d="M91 20 L93 27 L100 29 L93 31 L91 38 L89 31 L82 29 L89 27Z" fill="#c6a35d"/>
+</svg>
